@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "travel-planner": {
+      "command": "python",
+      "args": [
+        "/Users/sampath/dev/classroom-mcp-travel-planning/server/server.py"
+      ]
+    }
+  }
+}

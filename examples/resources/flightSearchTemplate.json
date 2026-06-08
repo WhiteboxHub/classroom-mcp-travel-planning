@@ -1,0 +1,153 @@
+{
+  "uriTemplate": "travel://flights/{origin}/{destination}",
+  "name": "Flight Search Results",
+  "description": "Available flights between two cities. Returns current flight options with schedules and pricing.",
+  "mimeType": "application/json",
+  "parameters": {
+    "origin": {
+      "type": "string",
+      "description": "Departure airport code (3-letter IATA code)",
+      "pattern": "^[A-Z]{3}$",
+      "required": true,
+      "examples": ["SFO", "JFK", "LAX", "ORD", "ATL"]
+    },
+    "destination": {
+      "type": "string",
+      "description": "Arrival airport code (3-letter IATA code)",
+      "pattern": "^[A-Z]{3}$",
+      "required": true,
+      "examples": ["BCN", "CDG", "LHR", "FCO", "AMS"]
+    }
+  },
+  "exampleUri": "travel://flights/SFO/BCN",
+  "exampleResponse": {
+    "route": {
+      "origin": "SFO",
+      "origin_city": "San Francisco",
+      "destination": "BCN",
+      "destination_city": "Barcelona",
+      "distance_km": 9656
+    },
+    "search_date": "2024-06-10T14:30:00Z",
+    "flights": [
+      {
+        "airline": "United Airlines",
+        "airline_code": "UA",
+        "flightNumber": "UA 847",
+        "aircraft": "Boeing 787-9",
+        "departure": {
+          "time": "2024-06-15T10:00:00-07:00",
+          "terminal": "International",
+          "gate": "G92"
+        },
+        "arrival": {
+          "time": "2024-06-15T22:30:00+02:00",
+          "terminal": "T1",
+          "gate": "B24"
+        },
+        "duration_minutes": 750,
+        "duration_formatted": "12h 30m",
+        "stops": 0,
+        "price": {
+          "amount": 650,
+          "currency": "USD",
+          "cabin_class": "economy"
+        },
+        "availability": {
+          "seats_remaining": 12,
+          "booking_class": "Y"
+        }
+      },
+      {
+        "airline": "Lufthansa",
+        "airline_code": "LH",
+        "flightNumber": "LH 456",
+        "aircraft": "Airbus A350",
+        "departure": {
+          "time": "2024-06-15T14:30:00-07:00",
+          "terminal": "International",
+          "gate": "G85"
+        },
+        "arrival": {
+          "time": "2024-06-16T03:15:00+02:00",
+          "terminal": "T1",
+          "gate": "C12"
+        },
+        "duration_minutes": 1005,
+        "duration_formatted": "16h 45m",
+        "stops": 1,
+        "layovers": [
+          {
+            "airport": "FRA",
+            "city": "Frankfurt",
+            "duration_minutes": 90
+          }
+        ],
+        "price": {
+          "amount": 580,
+          "currency": "USD",
+          "cabin_class": "economy"
+        },
+        "availability": {
+          "seats_remaining": 8,
+          "booking_class": "Q"
+        }
+      },
+      {
+        "airline": "Air France",
+        "airline_code": "AF",
+        "flightNumber": "AF 789",
+        "aircraft": "Boeing 777-300ER",
+        "departure": {
+          "time": "2024-06-15T18:00:00-07:00",
+          "terminal": "International",
+          "gate": "G78"
+        },
+        "arrival": {
+          "time": "2024-06-16T07:30:00+02:00",
+          "terminal": "T1",
+          "gate": "A15"
+        },
+        "duration_minutes": 990,
+        "duration_formatted": "16h 30m",
+        "stops": 1,
+        "layovers": [
+          {
+            "airport": "CDG",
+            "city": "Paris",
+            "duration_minutes": 120
+          }
+        ],
+        "price": {
+          "amount": 620,
+          "currency": "USD",
+          "cabin_class": "economy"
+        },
+        "availability": {
+          "seats_remaining": 5,
+          "booking_class": "T"
+        }
+      }
+    ],
+    "price_range": {
+      "min": 580,
+      "max": 650,
+      "currency": "USD"
+    },
+    "metadata": {
+      "results_count": 3,
+      "search_parameters": {
+        "origin": "SFO",
+        "destination": "BCN",
+        "cabin_class": "economy"
+      }
+    }
+  },
+  "annotations": {
+    "cacheable": true,
+    "cacheExpiry": "15m",
+    "refreshRate": "5m",
+    "readOnly": true,
+    "tags": ["travel", "flights", "search", "pricing"]
+  }
+}

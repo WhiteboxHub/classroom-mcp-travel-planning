@@ -1,0 +1,390 @@
+{
+  "workflow_id": "barcelona_trip_2024",
+  "workflow_name": "Barcelona Vacation Planning",
+  "created_at": "2024-06-10T14:30:00Z",
+  "status": "completed",
+  "prompt_input": {
+    "prompt_name": "plan_vacation",
+    "arguments": {
+      "destination": "Barcelona",
+      "departure_date": "2024-06-15",
+      "return_date": "2024-06-22",
+      "duration": 7,
+      "budget": 3000,
+      "travelers": 2,
+      "interests": ["art", "food", "architecture"]
+    }
+  },
+  "selected_resources": [
+    {
+      "uri": "weather://forecast/Barcelona/2024-06-15",
+      "type": "resource_template",
+      "purpose": "Check weather conditions for trip dates"
+    },
+    {
+      "uri": "travel://preferences/user-123",
+      "type": "direct_resource",
+      "purpose": "Retrieve user travel preferences"
+    },
+    {
+      "uri": "calendar://events/2024-06-01/2024-06-30",
+      "type": "resource_template",
+      "purpose": "Verify date availability"
+    },
+    {
+      "uri": "travel://flights/SFO/BCN",
+      "type": "resource_template",
+      "purpose": "Browse available flight options"
+    }
+  ],
+  "resource_context": {
+    "weather": {
+      "source": "weather://forecast/Barcelona/2024-06-15",
+      "summary": "Warm and mostly sunny, 19-26°C, low precipitation",
+      "impact": "Good weather for outdoor activities and sightseeing"
+    },
+    "preferences": {
+      "source": "travel://preferences/user-123",
+      "data": {
+        "preferred_airlines": ["United", "Lufthansa"],
+        "seat_preference": "aisle",
+        "hotel_rating_min": 4,
+        "dietary_restrictions": ["vegetarian-friendly"],
+        "accessibility_needs": []
+      },
+      "impact": "Filter for 4-star hotels, prefer United/Lufthansa flights"
+    },
+    "calendar_availability": {
+      "source": "calendar://events/2024-06-01/2024-06-30",
+      "data": {
+        "conflicts": [],
+        "available": true
+      },
+      "impact": "Dates confirmed with no conflicts"
+    },
+    "flight_options": {
+      "source": "travel://flights/SFO/BCN",
+      "data": {
+        "routes_found": 3,
+        "price_range": {
+          "min": 580,
+          "max": 650,
+          "currency": "USD"
+        }
+      },
+      "impact": "Multiple options within budget for 2 travelers"
+    }
+  },
+  "tools_invoked": [
+    {
+      "sequence": 1,
+      "tool_name": "search_flights",
+      "input": {
+        "origin": "SFO",
+        "destination": "BCN",
+        "date": "2024-06-15",
+        "passengers": 2,
+        "cabin_class": "economy"
+      },
+      "output": {
+        "flights_found": 3,
+        "selected_flight": {
+          "airline": "United Airlines",
+          "flightNumber": "UA 847",
+          "departure": "2024-06-15T10:00:00-07:00",
+          "arrival": "2024-06-15T22:30:00+02:00",
+          "price_per_passenger": 650,
+          "total_price": 1300,
+          "stops": 0
+        }
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:35:22Z"
+    },
+    {
+      "sequence": 2,
+      "tool_name": "search_hotels",
+      "input": {
+        "city": "Barcelona",
+        "checkin": "2024-06-15",
+        "checkout": "2024-06-22",
+        "guests": 2,
+        "min_rating": 4
+      },
+      "output": {
+        "hotels_found": 5,
+        "selected_hotel": {
+          "name": "Hotel Arts Barcelona",
+          "rating": 4.5,
+          "price_per_night": 175,
+          "total_nights": 7,
+          "total_price": 1225,
+          "location": "Beachfront, Gothic Quarter nearby",
+          "amenities": ["pool", "spa", "restaurant", "wifi"]
+        }
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:36:45Z"
+    },
+    {
+      "sequence": 3,
+      "tool_name": "book_flight",
+      "input": {
+        "flight_id": "UA_847_2024_06_15",
+        "passengers": 2,
+        "passenger_details": [
+          {
+            "name": "John Doe",
+            "seat_preference": "aisle"
+          },
+          {
+            "name": "Jane Doe",
+            "seat_preference": "aisle"
+          }
+        ],
+        "payment_method": "card_123"
+      },
+      "output": {
+        "confirmation_number": "UA-BCN-789456",
+        "booking_status": "confirmed",
+        "total_charged": 1300,
+        "currency": "USD"
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:40:12Z",
+      "approval_required": true,
+      "approved_by": "user",
+      "approved_at": "2024-06-10T14:39:58Z"
+    },
+    {
+      "sequence": 4,
+      "tool_name": "book_hotel",
+      "input": {
+        "hotel_id": "hotel_arts_barcelona",
+        "checkin": "2024-06-15",
+        "checkout": "2024-06-22",
+        "guests": 2,
+        "room_type": "deluxe_double",
+        "payment_method": "card_123"
+      },
+      "output": {
+        "confirmation_number": "HOTEL-BCN-321654",
+        "booking_status": "confirmed",
+        "total_charged": 1225,
+        "currency": "USD"
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:41:30Z",
+      "approval_required": true,
+      "approved_by": "user",
+      "approved_at": "2024-06-10T14:41:15Z"
+    },
+    {
+      "sequence": 5,
+      "tool_name": "create_calendar_event",
+      "input": {
+        "title": "Barcelona Trip",
+        "start": "2024-06-15T00:00:00-07:00",
+        "end": "2024-06-22T23:59:59-07:00",
+        "description": "Flight: UA-BCN-789456, Hotel: HOTEL-BCN-321654",
+        "location": "Barcelona, Spain"
+      },
+      "output": {
+        "event_id": "cal_barcelona_2024",
+        "status": "created",
+        "calendar_url": "https://calendar.app/events/cal_barcelona_2024"
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:42:05Z"
+    },
+    {
+      "sequence": 6,
+      "tool_name": "send_email",
+      "input": {
+        "to": ["user@example.com"],
+        "subject": "Barcelona Trip Itinerary - June 15-22, 2024",
+        "body": "Your Barcelona trip is confirmed!\n\nFlight Details:\n- Outbound: UA 847, June 15, 10:00 AM\n- Return: UA 847, June 22, 1:00 PM\n- Confirmation: UA-BCN-789456\n\nHotel Details:\n- Hotel Arts Barcelona\n- Check-in: June 15, 2024\n- Check-out: June 22, 2024\n- Confirmation: HOTEL-BCN-321654\n\nDaily Itinerary:\nDay 1-2: Gothic Quarter, La Rambla, Picasso Museum\nDay 3: Sagrada Familia, Park Güell\nDay 4: Beach day, seafood dinner\nDay 5: Montserrat day trip\nDay 6: Tapas tour, Flamenco show\nDay 7: Shopping, departure prep\n\nTotal Cost: $2,525\nRemaining Budget: $475\n\nHave a wonderful trip!",
+        "attachments": ["barcelona_itinerary.pdf"]
+      },
+      "output": {
+        "message_id": "email_barcelona_itinerary",
+        "status": "sent",
+        "timestamp": "2024-06-10T14:42:38Z"
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:42:38Z"
+    },
+    {
+      "sequence": 7,
+      "tool_name": "subscribe_weather_alerts",
+      "input": {
+        "city": "Barcelona",
+        "start_date": "2024-06-15",
+        "end_date": "2024-06-22",
+        "alert_types": ["severe_weather", "significant_change"]
+      },
+      "output": {
+        "subscription_id": "weather_alert_bcn_2024",
+        "status": "active",
+        "notification_methods": ["email", "push"]
+      },
+      "status": "success",
+      "timestamp": "2024-06-10T14:43:00Z"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "approval_001",
+      "tool_name": "book_flight",
+      "prompt": "Book United Airlines flight UA 847 for 2 passengers? Total: $1,300",
+      "requested_at": "2024-06-10T14:39:45Z",
+      "approved": true,
+      "approved_by": "user",
+      "approved_at": "2024-06-10T14:39:58Z",
+      "response": "Yes, book the flight"
+    },
+    {
+      "approval_id": "approval_002",
+      "tool_name": "book_hotel",
+      "prompt": "Book Hotel Arts Barcelona for 7 nights? Total: $1,225",
+      "requested_at": "2024-06-10T14:41:00Z",
+      "approved": true,
+      "approved_by": "user",
+      "approved_at": "2024-06-10T14:41:15Z",
+      "response": "Yes, book the hotel"
+    }
+  ],
+  "final_outputs": {
+    "itinerary": {
+      "destination": "Barcelona, Spain",
+      "dates": {
+        "departure": "2024-06-15",
+        "return": "2024-06-22",
+        "duration_days": 7
+      },
+      "flights": {
+        "outbound": {
+          "airline": "United Airlines",
+          "flight_number": "UA 847",
+          "departure": "2024-06-15T10:00:00-07:00",
+          "arrival": "2024-06-15T22:30:00+02:00",
+          "confirmation": "UA-BCN-789456"
+        },
+        "return": {
+          "airline": "United Airlines",
+          "flight_number": "UA 848",
+          "departure": "2024-06-22T13:00:00+02:00",
+          "arrival": "2024-06-22T17:30:00-07:00",
+          "confirmation": "UA-BCN-789456"
+        }
+      },
+      "accommodation": {
+        "hotel_name": "Hotel Arts Barcelona",
+        "checkin": "2024-06-15",
+        "checkout": "2024-06-22",
+        "nights": 7,
+        "confirmation": "HOTEL-BCN-321654"
+      },
+      "daily_activities": [
+        {
+          "day": 1,
+          "date": "2024-06-15",
+          "activities": ["Arrival", "Check-in", "Evening walk in Gothic Quarter"]
+        },
+        {
+          "day": 2,
+          "date": "2024-06-16",
+          "activities": ["La Rambla", "Boqueria Market", "Picasso Museum"]
+        },
+        {
+          "day": 3,
+          "date": "2024-06-17",
+          "activities": ["Sagrada Familia", "Park Güell", "Gaudí architecture tour"]
+        },
+        {
+          "day": 4,
+          "date": "2024-06-18",
+          "activities": ["Beach day at Barceloneta", "Seafood dinner"]
+        },
+        {
+          "day": 5,
+          "date": "2024-06-19",
+          "activities": ["Montserrat day trip", "Mountain monastery visit"]
+        },
+        {
+          "day": 6,
+          "date": "2024-06-20",
+          "activities": ["Tapas tour", "Flamenco show"]
+        },
+        {
+          "day": 7,
+          "date": "2024-06-21",
+          "activities": ["Shopping", "Souvenir hunting", "Departure prep"]
+        },
+        {
+          "day": 8,
+          "date": "2024-06-22",
+          "activities": ["Check-out", "Departure"]
+        }
+      ]
+    },
+    "cost_breakdown": {
+      "flights": {
+        "amount": 1300,
+        "currency": "USD",
+        "description": "Round-trip for 2 passengers"
+      },
+      "accommodation": {
+        "amount": 1225,
+        "currency": "USD",
+        "description": "7 nights at Hotel Arts Barcelona"
+      },
+      "estimated_daily_expenses": {
+        "meals": {
+          "amount": 420,
+          "currency": "USD",
+          "description": "~$30 per person per day"
+        },
+        "activities": {
+          "amount": 280,
+          "currency": "USD",
+          "description": "Museum tickets, tours, entertainment"
+        },
+        "transportation": {
+          "amount": 140,
+          "currency": "USD",
+          "description": "Local metro, taxis, transfers"
+        }
+      },
+      "subtotal": 3365,
+      "budget": 3000,
+      "actual_spent": 2525,
+      "remaining": 475,
+      "status": "under_budget"
+    },
+    "confirmations": {
+      "flight": "UA-BCN-789456",
+      "hotel": "HOTEL-BCN-321654",
+      "calendar_event": "cal_barcelona_2024",
+      "email_sent": true,
+      "weather_alerts": "weather_alert_bcn_2024"
+    },
+    "next_steps": [
+      "Check-in online 24 hours before flight",
+      "Print or save digital boarding passes",
+      "Review hotel check-in requirements",
+      "Purchase travel insurance if desired",
+      "Notify credit card company of travel dates",
+      "Download offline maps for Barcelona"
+    ]
+  },
+  "metadata": {
+    "workflow_duration_seconds": 748,
+    "resources_read": 4,
+    "tools_called": 7,
+    "approvals_requested": 2,
+    "approvals_granted": 2,
+    "total_cost_usd": 2525,
+    "servers_involved": ["travel_server", "weather_server", "calendar_email_server"]
+  }
+}
