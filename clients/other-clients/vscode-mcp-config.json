@@ -1,0 +1,10 @@
+{
+  "mcp.servers": {
+    "travel-planner": {
+      "command": "python",
+      "args": [
+        "${workspaceFolder}/server/server.py"
+      ]
+    }
+  }
+}

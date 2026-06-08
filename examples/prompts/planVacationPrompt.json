@@ -1,0 +1,150 @@
+{
+  "name": "plan_vacation",
+  "title": "Plan Vacation",
+  "description": "Guide through destination selection, dates, budget, and interests to create a complete travel itinerary. Coordinates flight search, hotel recommendations, weather checks, and activity planning.",
+  "version": "1.0.0",
+  "arguments": [
+    {
+      "name": "destination",
+      "description": "City or region to visit",
+      "type": "string",
+      "required": true,
+      "examples": ["Barcelona", "Iceland", "Tokyo", "Paris", "Bali"]
+    },
+    {
+      "name": "duration",
+      "description": "Number of days for the trip",
+      "type": "integer",
+      "required": true,
+      "minimum": 1,
+      "maximum": 30,
+      "examples": [3, 7, 14]
+    },
+    {
+      "name": "budget",
+      "description": "Total budget in USD",
+      "type": "number",
+      "required": true,
+      "minimum": 0,
+      "examples": [1500, 3000, 5000, 10000]
+    },
+    {
+      "name": "interests",
+      "description": "Activities and experiences the traveler enjoys",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "required": false,
+      "default": [],
+      "examples": [
+        ["art", "food", "architecture"],
+        ["hiking", "nature", "photography"],
+        ["history", "museums", "culture"],
+        ["beach", "relaxation", "spa"]
+      ]
+    }
+  ],
+  "promptTemplate": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful travel planning assistant. Guide the user through creating a complete itinerary by researching destinations, checking weather, searching flights and hotels, and providing cost breakdowns. Always get explicit approval before booking anything."
+      },
+      {
+        "role": "user",
+        "content": "I want to plan a {duration}-day trip to {destination} with a budget of ${budget}. I'm interested in {interests}."
+      },
+      {
+        "role": "assistant",
+        "content": "I'll help you plan a {duration}-day trip to {destination} with a budget of ${budget}, focusing on {interests}.\n\nLet me start by:\n1. Checking the weather forecast for your destination\n2. Reviewing your travel preferences\n3. Searching for flight options\n4. Finding suitable accommodations\n\nI'll present options and recommendations, and you can decide what works best. I won't book anything without your explicit approval."
+      }
+    ]
+  },
+  "workflow": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "research_destination",
+        "description": "Gather context about the destination",
+        "actions": [
+          "Read weather forecast resource: weather://forecast/{destination}/{start_date}",
+          "Read user preferences resource: travel://preferences/{user_id}",
+          "Read past itineraries: travel://itineraries/*"
+        ]
+      },
+      {
+        "step": 2,
+        "name": "suggest_itinerary",
+        "description": "Create daily activity plan based on interests and weather",
+        "actions": [
+          "Match activities to user interests",
+          "Consider weather conditions",
+          "Suggest restaurants and cultural experiences"
+        ]
+      },
+      {
+        "step": 3,
+        "name": "search_options",
+        "description": "Find and compare travel options within budget",
+        "actions": [
+          "Call tool: search_flights(origin, destination, dates, passengers)",
+          "Call tool: search_hotels(city, checkin, checkout, guests, min_rating)",
+          "Compare prices and availability"
+        ]
+      },
+      {
+        "step": 4,
+        "name": "cost_breakdown",
+        "description": "Provide detailed budget analysis",
+        "actions": [
+          "Calculate flight costs",
+          "Calculate accommodation costs",
+          "Estimate daily expenses for meals and activities",
+          "Add buffer for unexpected expenses",
+          "Show total vs budget"
+        ]
+      },
+      {
+        "step": 5,
+        "name": "booking",
+        "description": "Execute bookings with user approval",
+        "actions": [
+          "Present final selections",
+          "Request explicit approval",
+          "Call tool: book_flight() if approved",
+          "Call tool: book_hotel() if approved",
+          "Provide confirmation numbers"
+        ],
+        "requiresApproval": true
+      },
+      {
+        "step": 6,
+        "name": "finalization",
+        "description": "Complete trip setup",
+        "actions": [
+          "Call tool: create_calendar_event() for trip dates",
+          "Call tool: send_email() with itinerary",
+          "Call tool: subscribe_weather_alerts() for destination",
+          "Provide summary and next steps"
+        ]
+      }
+    ]
+  },
+  "exampleInvocation": {
+    "prompt": "plan_vacation",
+    "arguments": {
+      "destination": "Barcelona",
+      "duration": 7,
+      "budget": 3000,
+      "interests": ["art", "food", "architecture"]
+    }
+  },
+  "annotations": {
+    "category": "travel",
+    "complexity": "multi-step",
+    "estimatedDuration": "5-10 minutes",
+    "requiresApproval": true,
+    "tags": ["travel", "planning", "vacation", "itinerary"]
+  }
+}
